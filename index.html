@@ -15,7 +15,12 @@
     <meta name="twitter:description" content="Your trusted partner in web development. We build amazing digital experiences.">
     
     <title>Omah Konco Software - Partner like a friend | Web Development Experts</title>
-    
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&family=SUSE+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
      <!-- Font Awesome CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     
@@ -27,14 +32,19 @@
         }
 
         :root {
-            --primary: #6366f1;
-            --primary-dark: #4f46e5;
-            --secondary: #22d3ee;
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #0891b2;
+            --accent: #0ea5e9;
             --dark: #0f172a;
-            --dark-lighter: #1e293b;
-            --light: #f8fafc;
-            --text: #d3d3d3;
-            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --dark-text: #1e293b;
+            --light: #ffffff;
+            --light-bg: #f8fafc;
+            --light-gray: #f1f5f9;
+            --text: #334155;
+            --text-light: #64748b;
+            --gradient: linear-gradient(160deg, #2563eb 0%, #1d5ab6 100%);
+            --border: #e2e8f0;
         }
 
         html {
@@ -42,9 +52,9 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: var(--dark);
-            color: var(--light);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #fafbfc;
+            color: var(--text);
             overflow-x: hidden;
             line-height: 1.6;
         }
@@ -54,8 +64,9 @@
             position: fixed;
             top: 0;
             width: 100%;
-            background: rgba(15, 23, 42, 0.95);
+            background: rgba(255, 255, 255, 0.98);
             backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
             z-index: 1000;
             padding: 1rem 0;
             transition: all 0.3s ease;
@@ -71,8 +82,9 @@
         }
 
         .logo {
+            font-family: 'Montserrat', sans-serif;
             font-size: 1.5rem;
-            font-weight: bold;
+            font-weight: 700;
             background: var(--gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -86,14 +98,15 @@
         }
 
         .nav-links a {
-            color: var(--light);
+            color: var(--text);
             text-decoration: none;
             transition: color 0.3s ease;
             position: relative;
+            font-weight: 500;
         }
 
         .nav-links a:hover {
-            color: var(--secondary);
+            color: var(--primary);
         }
 
         .nav-links a::after {
@@ -103,7 +116,7 @@
             left: 0;
             width: 0;
             height: 2px;
-            background: var(--secondary);
+            background: var(--primary);
             transition: width 0.3s ease;
         }
 
@@ -118,8 +131,7 @@
             align-items: center;
             justify-content: center;
             position: relative;
-            background: radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.3) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 80%, rgba(34, 211, 238, 0.2) 0%, transparent 50%);
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
             padding: 0 2rem;
             margin-top: 60px;
         }
@@ -131,15 +143,15 @@
         }
 
         .hero h1 {
+            font-family: 'Montserrat', sans-serif;
             font-size: clamp(2.5rem, 8vw, 5rem);
-            font-weight: bold;
+            font-weight: 800;
             margin-bottom: 1rem;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #22d3ee 100%);
+            background: var(--gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            animation: gradient 3s ease infinite;
-            background-size: 200% 200%;
+            letter-spacing: -0.02em;
         }
 
         @keyframes gradient {
@@ -149,8 +161,10 @@
         }
 
         .tagline {
+            font-family: 'SUSE Mono', monospace;
             font-size: 1.5rem;
-            color: var(--secondary);
+            color: var(--primary);
+            font-weight: 500;
             margin-bottom: 2rem;
             opacity: 0;
             animation: fadeIn 1s ease 0.5s forwards;
@@ -158,13 +172,14 @@
 
         .hero-description {
             font-size: 1.2rem;
-            color: var(--text);
+            color: var(--text-light);
             margin-bottom: 3rem;
             max-width: 600px;
             margin-left: auto;
             margin-right: auto;
             opacity: 0;
             animation: fadeIn 1s ease 0.7s forwards;
+            line-height: 1.8;
         }
 
         .cta-buttons {
@@ -188,26 +203,28 @@
         }
 
         .btn-primary {
-            background: var(--gradient);
+            background: var(--primary);
             color: white;
-            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
         }
 
         .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+            background: var(--primary-dark);
         }
 
         .btn-secondary {
-            border: 2px solid var(--secondary);
-            color: var(--secondary);
+            border: 2px solid var(--text);
+            color: var(--text);
             background: transparent;
         }
 
         .btn-secondary:hover {
-            background: var(--secondary);
-            color: var(--dark);
-            transform: translateY(-3px);
+            background: var(--dark-text);
+            color: white;
+            transform: translateY(-2px);
+            border-color: var(--dark-text);
         }
 
         /* Tech Stack */
@@ -218,11 +235,12 @@
         }
 
         .tech-stack h3 {
-            color: var(--text);
+            color: var(--text-light);
             margin-bottom: 1.5rem;
-            font-size: 1rem;
+            font-size: 0.875rem;
             text-transform: uppercase;
             letter-spacing: 2px;
+            font-weight: 600;
         }
 
         .tech-badges {
@@ -234,23 +252,28 @@
 
         .tech-badge {
             padding: 0.5rem 1rem;
-            background: rgba(99, 102, 241, 0.1);
-            border: 1px solid rgba(99, 102, 241, 0.3);
-            border-radius: 25px;
-            font-size: 0.9rem;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            color: var(--text);
+            font-weight: 500;
             transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
         }
 
         .tech-badge:hover {
-            background: rgba(99, 102, 241, 0.2);
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.2);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
         }
 
         /* About Section */
         .about {
             padding: 5rem 2rem;
-            background: var(--dark-lighter);
+            background: white;
         }
 
         .section-container {
@@ -260,19 +283,17 @@
 
         .section-title {
             text-align: center;
-            font-size: 3rem;
+            font-size: 2.75rem;
             margin-bottom: 1rem;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--dark-text);
+            font-weight: 700;
         }
 
         .section-subtitle {
             text-align: center;
-            color: var(--text);
+            color: var(--text-light);
             margin-bottom: 3rem;
-            font-size: 1.2rem;
+            font-size: 1.125rem;
         }
 
         .about-grid {
@@ -283,17 +304,17 @@
         }
 
         .about-card {
-            background: rgba(99, 102, 241, 0.05);
+            background: var(--light-bg);
             padding: 2rem;
-            border-radius: 20px;
-            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 16px;
+            border: 1px solid var(--border);
             transition: all 0.3s ease;
         }
 
         .about-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.1);
-            border-color: var(--secondary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-color: var(--primary);
         }
 
         .about-icon {
@@ -302,19 +323,21 @@
         }
 
         .about-card h3 {
-            color: var(--secondary);
+            color: var(--dark-text);
             margin-bottom: 1rem;
+            font-weight: 600;
+            font-size: 1.25rem;
         }
 
         .about-card p {
-            color: var(--text);
+            color: var(--text-light);
             line-height: 1.8;
         }
 
         /* Services Section */
         .services {
             padding: 5rem 2rem;
-            background: var(--dark);
+            background: var(--light-bg);
         }
 
         .services-grid {
@@ -325,34 +348,18 @@
         }
 
         .service-card {
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(34, 211, 238, 0.05) 100%);
+            background: white;
             padding: 2rem;
-            border-radius: 20px;
-            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 16px;
+            border: 1px solid var(--border);
             transition: all 0.3s ease;
             position: relative;
-            overflow: hidden;
-        }
-
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(34, 211, 238, 0.1) 100%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .service-card:hover::before {
-            opacity: 1;
         }
 
         .service-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 25px 50px rgba(99, 102, 241, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
         }
 
         .service-icon {
@@ -362,22 +369,21 @@
         }
 
         .service-card h3 {
-            color: var(--light);
+            color: var(--dark-text);
             margin-bottom: 1rem;
-            position: relative;
-            z-index: 1;
+            font-weight: 600;
+            font-size: 1.25rem;
         }
 
         .service-card p {
-            color: var(--text);
-            position: relative;
-            z-index: 1;
+            color: var(--text-light);
+            line-height: 1.7;
         }
 
         /* Portfolio Section */
         .portfolio {
             padding: 5rem 2rem;
-            background: var(--dark-lighter);
+            background: white;
         }
 
         .portfolio-grid {
@@ -388,27 +394,29 @@
         }
 
         .portfolio-card {
-            background: var(--dark);
-            border-radius: 20px;
+            background: var(--light-bg);
+            border-radius: 16px;
             overflow: hidden;
             transition: all 0.3s ease;
-            border: 1px solid rgba(99, 102, 241, 0.2);
+            border: 1px solid var(--border);
         }
 
         .portfolio-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 30px 60px rgba(99, 102, 241, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
         }
 
         .portfolio-image {
             width: 100%;
             height: 250px;
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.3) 0%, rgba(34, 211, 238, 0.2) 100%);
+            background: linear-gradient(135deg, #e0e7ff 0%, #dbeafe 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
-            color: var(--light);
+            font-size: 1.125rem;
+            color: var(--primary);
+            font-weight: 600;
             position: relative;
             overflow: hidden;
         }
@@ -439,13 +447,16 @@
         }
 
         .portfolio-content h3 {
-            color: var(--secondary);
+            color: var(--dark-text);
             margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 1.25rem;
         }
 
         .portfolio-content p {
-            color: var(--text);
+            color: var(--text-light);
             margin-bottom: 1rem;
+            line-height: 1.6;
         }
 
         .portfolio-tech {
@@ -456,16 +467,18 @@
 
         .tech-tag {
             padding: 0.25rem 0.75rem;
-            background: rgba(99, 102, 241, 0.1);
-            border-radius: 15px;
-            font-size: 0.85rem;
-            color: var(--light);
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.8rem;
+            color: var(--text);
+            font-weight: 500;
         }
 
         /* Contact Section */
         .contact {
             padding: 5rem 2rem;
-            background: var(--dark);
+            background: var(--light-bg);
             text-align: center;
         }
 
@@ -478,29 +491,41 @@
             margin-top: 2rem;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .contact-icons {
+            display: flex;
+            gap: 2rem;
         }
 
         .contact-item {
-            color: var(--text);
+            color: var(--text-light);
             text-decoration: none;
-            transition: color 0.3s ease;
+            transition: all 0.3s ease;
+            font-size: 1.5rem;
         }
 
         .contact-item:hover {
-            color: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .contact-item i {
+            font-size: 2rem;
         }
 
         /* Footer */
         footer {
-            background: var(--dark-lighter);
+            background: white;
             padding: 2rem;
             text-align: center;
-            border-top: 1px solid rgba(99, 102, 241, 0.2);
+            border-top: 1px solid var(--border);
         }
 
         .footer-content {
-            color: var(--text);
+            color: var(--text-light);
         }
 
         .social-links {
@@ -517,7 +542,7 @@
         }
 
         .social-link:hover {
-            color: var(--secondary);
+            color: var(--primary);
             transform: translateY(-3px);
         }
 
@@ -630,7 +655,7 @@
     <section id="about" class="about fade-in-section">
         <div class="section-container">
             <h2 class="section-title">About Us</h2>
-            <p class="section-subtitle">We're more than developers – we're your technology partners</p>
+            <p class="section-subtitle">We're more than developers, we're your technology partners</p>
             
             <div class="about-grid">
                 <div class="about-card">
@@ -641,7 +666,7 @@
                 <div class="about-card">
                     <span class="about-icon">🤝</span>
                     <h3>Trusted Partnership</h3>
-                    <p>True to our tagline, we work alongside you like a friend – understanding your needs, sharing your goals, and celebrating your success.</p>
+                    <p>True to our tagline, we work alongside you like a friend, understanding your needs, sharing your goals, and celebrating your success.</p>
                 </div>
                 <div class="about-card">
                     <span class="about-icon">💎</span>
@@ -682,7 +707,7 @@
                 <div class="service-card">
                     <span class="service-icon">🔧</span>
                     <h3>API Development</h3>
-                    <p>RESTful and GraphQL APIs that power your applications with secure, scalable backend solutions.</p>
+                    <p>RESTful APIs that power your applications with secure, scalable backend solutions.</p>
                 </div>
                 <div class="service-card">
                     <span class="service-icon">🛡️</span>
@@ -756,11 +781,18 @@
                 <p class="section-subtitle">Ready to start your next project? We're here to help!</p>
                 
                 <div class="cta-buttons">
-                    <a href="mailto:hello@omahkonco.com" class="btn btn-primary">Get In Touch</a>
+                    <a href="mailto:omahkoncosoftware@gmail.com" class="btn btn-primary">Get In Touch</a>
                 </div>
                 
                 <div class="contact-info">
-                    <a href="mailto:omahkoncosoftware@gmail.com" class="contact-item">omahkoncosoftware@gmail.com</a>
+                    <div class="contact-icons">
+                        <a href="mailto:omahkoncosoftware@gmail.com" class="contact-item" aria-label="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="https://wa.me/1234567890" class="contact-item" aria-label="WhatsApp" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
                     <span class="contact-item">📍 Indonesia</span>
                 </div>
             </div>
@@ -795,11 +827,11 @@
         window.addEventListener('scroll', function() {
             const nav = document.querySelector('nav');
             if (window.scrollY > 50) {
-                nav.style.background = 'rgba(15, 23, 42, 0.98)';
-                nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.3)';
+                nav.style.background = 'rgba(255, 255, 255, 1)';
+                nav.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)';
             } else {
-                nav.style.background = 'rgba(15, 23, 42, 0.95)';
-                nav.style.boxShadow = 'none';
+                nav.style.background = 'rgba(255, 255, 255, 0.98)';
+                nav.style.boxShadow = '0 1px 3px rgba(0,0,0,0.1)';
             }
         });
 
